@@ -14,7 +14,7 @@ public class Quest {
     private String statusVal;
     private int difficulty;
     private String difficultyRange;
-    private double xp;
+    private int xp;
     private static int questNum;
     private int questID;
 
@@ -44,7 +44,7 @@ public class Quest {
     public int getDifficulty() {
         return difficulty;
     }
-    public double getXp() {
+    public int getXp() {
         return xp;
     }
     public static int getQuestNum() {

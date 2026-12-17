@@ -5,9 +5,17 @@ public class Main {
         boolean running = true;
         Scanner scan = new Scanner(System.in);
         QuestManager manager = new QuestManager();
+
+        //USER SET UP
+        System.out.println("What is your name? ");
+        String userName = scan.nextLine();
+        Player player1 = new Player(userName);
+        System.out.println("Hello "+player1.getName()+"! You are currently a level "+player1.getLevel()+" player. Create and complete quests to level up and gain special privileges.");
+
+        //TASK CREATION AND MANAGEMENT
         while(running) {
-            System.out.println("============================\n" + "          LEVEL UP\n" + "============================");
-            System.out.println("");
+            System.out.println("============================\n" + "          LEVEL UP\n" + "============================\n");
+
             System.out.println("1. Create a quest");
             System.out.println("2. View all quests");
             System.out.println("3. Edit a quest");
@@ -15,15 +23,19 @@ public class Main {
             System.out.println("5. Complete a quest");
             System.out.println("6. Display active quests");
             System.out.println("7. Display completed quests");
-            System.out.println("8. Exit");
-            System.out.println("");
+            System.out.println("8. Exit\n");
+
             String cmd = "";
+            System.out.println("Quest Stats: ");
             System.out.println(manager.toString());
+            System.out.println("\n"+player1.getName()+"'s Stats: ");
+            System.out.println(player1.toString());
             while(!cmd.equals("1") && !cmd.equals("2") && !cmd.equals("3") && !cmd.equals("4") && !cmd.equals("5") && !cmd.equals("6") && !cmd.equals("7") && !cmd.equals("8")){
                 System.out.println("What would you like to do?");
                 cmd = scan.nextLine();
             }
             switch(cmd){
+                //CREATE A QUEST
                 case "1" -> {
                     System.out.println("What is the name of your quest? ");
                     String name = scan.nextLine();
@@ -56,8 +68,9 @@ public class Main {
 
                     Quest math = new Quest(name, desc, done, difficult);
                     manager.addQuest(math);}
+                //VIEW ALL QUESTS
                 case "2" -> {manager.displayQuests();}
-                //edit
+                //EDIT QUESTS
                 case "3" -> {
                     System.out.println("Which quest would you like to edit? (enter quest number)");
                     manager.questandid();
@@ -90,7 +103,7 @@ public class Main {
                         }
                     }
                 }
-                //delete
+                //DELETE QUESTS
                 case "4" -> {
                     System.out.println("Which quest would you like to edit? (enter quest number)");
                     manager.questandid();
@@ -102,16 +115,27 @@ public class Main {
                         System.out.println("Quest not found.");
                     }
                 }
-                //complete
+                //COMPLETE QUESTS
                 case "5" -> {
                     System.out.println("Which quest did you complete? (enter quest number)");
                     manager.displayActiveQuests();
                     int id = scan.nextInt();
                     scan.nextLine();
                     manager.completeQuest(id);
+                    Quest  a = manager.getQuestById(id);
+                    int curLevel = player1.getLevel();
+                    player1.updateXP(true, a.getXp());
+                    System.out.println("Congrats! You have completed a Quest! +"+a.getXp()+"XP");
+                    int levelAfter = player1.getLevel();
+                    if(curLevel != levelAfter){
+                        System.out.println("Congrats, you leveled up!\nYou are now level: "+levelAfter);
+                    }
                 }
+                //DISPLAY ACTIVE QUESTS
                 case "6" -> {manager.displayActiveQuests();}
+                //DISPLAY COMPLETED QUESTS
                 case "7" -> {manager.displayCompletedQuests();}
+                //EXIT LEVEL UP
                 case "8" -> {running=false;}
             }
         }
