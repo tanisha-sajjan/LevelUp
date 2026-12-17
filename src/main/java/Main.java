@@ -41,24 +41,6 @@ public class Main {
                     String name = scan.nextLine();
                     System.out.println("What is your quest? ");
                     String desc = scan.nextLine();
-
-                    String status = "";
-                    boolean done;
-                    while(!status.equals("y") && !status.equals("n")){
-                        System.out.println("Have you completed this quest? (enter 'y' for yes 'n' for no): ");
-                        status = scan.nextLine();
-                    }
-                    if(status.equals("y")){
-                        done = true;
-                        int curLevel = player1.getLevel();
-                        player1.updateXP(true, a.getXp());
-                        System.out.println("Congrats! You have completed a Quest! +"+a.getXp()+"XP");
-                        int levelAfter = player1.getLevel();
-                        System.out.println("Congrats, you leveled up!\nYou are now level: "+levelAfter);
-                    }else{
-                        done = false;
-                    }
-
                     int difficult = 0;
                     while(difficult <= 0 || difficult > 10){
                         try{
@@ -70,9 +52,28 @@ public class Main {
                         }
                     }
                     scan.nextLine();
+                    String status = "";
+                    boolean done;
+                    while(!status.equals("y") && !status.equals("n")){
+                        System.out.println("Have you completed this quest? (enter 'y' for yes 'n' for no): ");
+                        status = scan.nextLine();
+                    }
+                    if(status.equals("y")){
+                        done = true;
+                        int curLevel = player1.getLevel();
+                        player1.updateXP(true, difficult);
+                        System.out.println("Congrats! You have completed a Quest! +"+difficult+"XP");
+                        int levelAfter = player1.getLevel();
+                        if(curLevel != levelAfter){
+                            System.out.println("Congrats, you leveled up!\nYou are now level: "+levelAfter);
+                        }
+                    }else{
+                        done = false;
+                    }
 
-                    Quest math = new Quest(name, desc, done, difficult);
-                    manager.addQuest(math);}
+
+                    Quest newQuest = new Quest(name, desc, done, difficult);
+                    manager.addQuest(newQuest);}
                 //VIEW ALL QUESTS
                 case "2" -> {manager.displayQuests();}
                 //EDIT QUESTS
