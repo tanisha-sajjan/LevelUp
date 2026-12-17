@@ -50,6 +50,11 @@ public class Main {
                     }
                     if(status.equals("y")){
                         done = true;
+                        int curLevel = player1.getLevel();
+                        player1.updateXP(true, a.getXp());
+                        System.out.println("Congrats! You have completed a Quest! +"+a.getXp()+"XP");
+                        int levelAfter = player1.getLevel();
+                        System.out.println("Congrats, you leveled up!\nYou are now level: "+levelAfter);
                     }else{
                         done = false;
                     }
@@ -121,14 +126,17 @@ public class Main {
                     manager.displayActiveQuests();
                     int id = scan.nextInt();
                     scan.nextLine();
-                    manager.completeQuest(id);
-                    Quest  a = manager.getQuestById(id);
-                    int curLevel = player1.getLevel();
-                    player1.updateXP(true, a.getXp());
-                    System.out.println("Congrats! You have completed a Quest! +"+a.getXp()+"XP");
-                    int levelAfter = player1.getLevel();
-                    if(curLevel != levelAfter){
-                        System.out.println("Congrats, you leveled up!\nYou are now level: "+levelAfter);
+                    if(manager.completeQuest(id)){
+                        Quest  a = manager.getQuestById(id);
+                        int curLevel = player1.getLevel();
+                        player1.updateXP(true, a.getXp());
+                        System.out.println("Congrats! You have completed a Quest! +"+a.getXp()+"XP");
+                        int levelAfter = player1.getLevel();
+                        if(curLevel != levelAfter){
+                            System.out.println("Congrats, you leveled up!\nYou are now level: "+levelAfter);
+                        }
+                    }else{
+                        System.out.println("Quest not found or was completed earlier");
                     }
                 }
                 //DISPLAY ACTIVE QUESTS

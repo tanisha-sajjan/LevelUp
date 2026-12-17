@@ -37,16 +37,13 @@ public class Player {
             this.xp -= amount;
         }
     }
-    public int CalcLevel(){
-        level = xp/100;
-        return level;
-    }
-    public int nextLevel(){
+
+    public int XPtoNextLevel(){
         return xp%100;
     }
 
     @Override
     public String toString() {
-        return "Level: "+level+"\nXP: "+xp;
+        return "Level: "+getLevel()+"\nXP: "+xp+"\nXP needed tp reach next level: "+XPtoNextLevel();
     }
 }
