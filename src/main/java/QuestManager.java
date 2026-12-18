@@ -28,6 +28,9 @@ public class QuestManager {
         }
         return null;
     }
+    public ArrayList<Quest> getQuests(){
+        return new ArrayList<>(tasks);
+    }
 
     public boolean deleteQuest(int id){
         return tasks.remove(getQuestById(id));
