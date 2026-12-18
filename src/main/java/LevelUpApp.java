@@ -58,7 +58,7 @@ public class LevelUpApp extends Application {
         });
     }
 
-    //page methods
+    // page methods
     private VBox createHomePage(){
         Label heading = new Label("Welcome to LevelUP!");
         heading.getStyleClass().add("page-heading");
