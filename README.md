@@ -2,6 +2,9 @@
 
 LevelUp is a gamified productivity application built using Java, JavaFX, Maven, and CSS. LevelUp gamifies to-do list by allowing users to transform their day-to-day tasks into quests that they can complete for in-game and real-life rewards.
 
+<img width="1000" height="649" alt="Screenshot 2026-12-18 at 9 46 05 PM" src="https://github.com/user-attachments/assets/4f40def1-2898-4f75-af77-66ef25bf5ed4" />
+
+
 ## Description
 
 In LevelUp users are able to add their tasks, task descriptions, task difficulty, and status (complete/incomplete). The program assigns each task a certain amount of points based on the task's difficulty and awards the points to the player once the task is completed. The user can use the points/XP they earn to buy rewards from the rewards store. Rewards include items such as "1 hour doomscroll" and "new workspace buddy." Reward Store is currently being developed.
