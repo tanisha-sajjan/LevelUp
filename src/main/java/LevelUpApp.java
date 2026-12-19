@@ -3,6 +3,8 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.application.Application;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.Scene;
 
 import java.util.ArrayList;
@@ -24,13 +26,13 @@ public class LevelUpApp extends Application {
         VBox sidebar = new VBox(10);
         sidebar.getStyleClass().add("sidebar");
 
-        Button home = new Button("Home");
-        Button quest = new Button("Quests");
-        Button reward = new Button("Rewards");
-        Button stats = new Button("Stats");
-        Button settings = new Button("Settings");
+        Label appName = new Label("LevelUp");
+        appName.getStyleClass().add("appName");
+        Button home = new Button("⌂ Home");
+        Button quest = new Button("⚔ Quests");
+        Button reward = new Button("⛃ Rewards");
 
-        sidebar.getChildren().addAll(home, quest, reward, stats, settings);
+        sidebar.getChildren().addAll(appName, home, quest, reward);
         sidebar.setPrefWidth(200);
         root.setLeft(sidebar);
         root.setCenter(createHomePage());
@@ -43,23 +45,32 @@ public class LevelUpApp extends Application {
 
         home.setOnAction(event -> {
             root.setCenter(createHomePage());
+            selectButton(sidebar, home);
         });
         quest.setOnAction(event -> {
             root.setCenter(createQuestsPage());
+            selectButton(sidebar, quest);
         });
         reward.setOnAction(event -> {
             root.setCenter(createRewardsPage());
-        });
-        stats.setOnAction(event -> {
-            root.setCenter(createStatsPage());
-        });
-        settings.setOnAction(event -> {
-            root.setCenter(createSettingsPage());
+            selectButton(sidebar, reward);
         });
     }
 
+    private void selectButton(VBox sidebar, Button selected) {
+        for (javafx.scene.Node node : sidebar.getChildren()) {
+            node.getStyleClass().remove("selected");
+        }
+
+        selected.getStyleClass().add("selected");
+    }
     // page methods
-    private VBox createHomePage(){
+    private ScrollPane createHomePage(){
+        Image banner = new Image(getClass().getResource("/images/banner.png").toExternalForm());
+        ImageView bannerView = new ImageView(banner);
+        bannerView.setFitHeight(240);
+        bannerView.setPreserveRatio(true);
+
         Label heading = new Label("Welcome to LevelUP!");
         heading.getStyleClass().add("page-heading");
 
@@ -67,6 +78,7 @@ public class LevelUpApp extends Application {
         greeting.getStyleClass().add("subtitle");
 
         VBox page = new VBox(15);
+        page.getChildren().add(bannerView);
         page.getStyleClass().add("page");
 
         page.getChildren().addAll(heading,greeting);
@@ -103,8 +115,11 @@ public class LevelUpApp extends Application {
             questCard.getChildren().addAll(name, desc, diff, status,compQuest);
             page.getChildren().add(questCard);
         }
-
-        return page;
+        ScrollPane scroll = new ScrollPane(page);
+        scroll.setFitToWidth(true);
+        scroll.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        scroll.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+        return scroll;
     }
 
     private VBox createQuestsPage(){
@@ -164,22 +179,8 @@ public class LevelUpApp extends Application {
     }
 
     private VBox createRewardsPage(){
-        Label heading = new Label("Your Rewards");
-        heading.getStyleClass().add("page-heading");
-
-        Label greeting = new Label("A little treat for completing your quests!");
-        greeting.getStyleClass().add("subtitle");
-
-        VBox page = new VBox(15);
-        page.getStyleClass().add("page");
-
-        page.getChildren().addAll(heading,greeting);
-        return page;
-    }
-
-    private VBox createStatsPage(){
-        Label heading = new Label("Player Stats");
-        heading.getStyleClass().add("page-heading");
+        Label pheading = new Label("Player Stats");
+        pheading.getStyleClass().add("page-heading");
 
         Label level = new Label("Level: "+adventurer.getLevel());
         level.getStyleClass().add("stat-value");
@@ -190,10 +191,16 @@ public class LevelUpApp extends Application {
         ProgressBar p = new ProgressBar();
         p.setProgress((adventurer.getXp()%100)/100.0);
 
+        Label heading = new Label("Your Rewards");
+        heading.getStyleClass().add("page-heading");
+
+        Label greeting = new Label("A little treat for completing your quests!");
+        greeting.getStyleClass().add("subtitle");
+
         VBox page = new VBox(15);
         page.getStyleClass().add("page");
 
-        page.getChildren().addAll(heading,level,xp,p);
+        page.getChildren().addAll(pheading,level,xp,p,heading,greeting);
         return page;
     }
 
